@@ -1,7 +1,7 @@
 /* 乘法星球 · 离线缓存
  * 更新游戏后，把 CACHE_NAME 的版本号改一下（例如 v2），再部署。
  */
-var CACHE_NAME = "multiply-planet-v1";
+var CACHE_NAME = "multiply-planet-v2";
 var PRECACHE = [
   "./",
   "./index.html",
