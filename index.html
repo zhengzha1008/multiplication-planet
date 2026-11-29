@@ -197,7 +197,9 @@
     min-height: 100dvh;
     margin: 0 auto;
     padding: 20px 0 26px;
+
     padding-top: max(20px, env(safe-area-inset-top));
+
     padding-bottom: max(26px, env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
@@ -897,6 +899,9 @@
   .combo.show { opacity: 1; transform: translateY(0); }
   .combo span:first-child { font-size: 14px; }
 
+  .question-card:focus,
+  .question-card:focus-visible { outline: none; }
+
   .question-card {
     position: relative;
     overflow: hidden;
@@ -1385,7 +1390,8 @@
 
   .summary-stats {
     display: flex;
-    gap: 21px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
     margin-top: 19px;
   }
 
@@ -1464,7 +1470,8 @@
   .mistake-fact small { color: var(--yellow); font-size: 10.5px; font-weight: 700; }
 
   .mistake-meta { display: flex; align-items: center; gap: 8px; }
-  .mistake-meta b { color: #ff9fba; font-size: 11px; font-weight: 900; }
+  .mistake-meta b { color: #ff9fba; font-size: 11px; font-weight: 900; white-space: nowrap; }
+  .mistake-meta b.slow { color: #ffd987; }
   .mistake-meta span { color: var(--muted-2); font-size: 9.5px; white-space: nowrap; }
   .mistake-speak { width: 17px; height: 17px; color: var(--muted-2); }
   .mistake-speak svg { width: 100%; height: 100%; }
@@ -1493,6 +1500,13 @@
   }
 
   .report-actions .btn-primary { min-width: 158px; }
+
+  .adaptive-note {
+    margin: -2px 0 16px;
+    color: var(--muted-2);
+    font-size: 10px;
+    line-height: 1.65;
+  }
 
   .text-btn {
     margin-left: auto;
@@ -1527,9 +1541,10 @@
 
   .recent-mode { color: #dce2ff; font-weight: 800; }
   .recent-date { color: var(--muted-2); }
-  .recent-score { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .recent-score { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .recent-score b { color: var(--ink); font-size: 12px; }
-  .recent-stars { color: #ffe7a0; font-size: 10px; font-weight: 800; }
+  .recent-avg { color: var(--muted-2); font-size: 9px; font-weight: 700; }
+  .recent-stars { color: #ffe7a0; font-size: 10px; font-weight: 800; white-space: nowrap; }
 
   .recent-empty { padding: 19px 0 5px; color: var(--muted-2); font-size: 10.5px; }
 
@@ -2046,7 +2061,7 @@
     .accuracy-ring { width: 122px; height: 122px; }
     .accuracy-ring::before { inset: 10px; }
     .accuracy-ring strong { font-size: 23px; }
-    .summary-stats { gap: 25px; margin-top: 14px; }
+    .summary-stats { gap: 12px 24px; margin-top: 14px; }
     .mistake-panel { padding: 19px 16px 14px; }
     .panel-head h2 { font-size: 18px; }
     .recent-panel { padding: 18px 16px; }
@@ -2055,6 +2070,7 @@
     .report-actions { margin: 13px 0 5px; }
     .report-actions .btn-primary { flex: 1; }
     .text-btn { width: 100%; text-align: center; margin-top: 2px; }
+    .adaptive-note { margin: 0 0 12px; }
 
     .table-panel { padding: 11px; }
     .multi-table { gap: 3px; min-width: 318px; }
@@ -2087,7 +2103,7 @@
     .range-title { display: none; }
     .result-actions .btn { font-size: 10px; }
     .feedback-emoji { display: none; }
-    .summary-stats { gap: 18px; }
+    .summary-stats { gap: 10px 18px; }
     .table-cell { font-size: 9.5px; border-radius: 5px; }
     .table-head, .table-rowhead { border-radius: 5px; }
     .table-corner { font-size: 8px; }
@@ -2162,7 +2178,7 @@
           <p class="hero-sub">跟着小九穿越乘法星球，<br>把 1~9 的乘法口诀练得又快又准。</p>
           <div class="hero-tags">
             <span>45 句口诀</span>
-            <span>错题自动收集</span>
+            <span>智能出题</span>
             <span>重点特训</span>
           </div>
         </div>
@@ -2253,8 +2269,8 @@
             </svg>
           </span>
           <span class="action-body">
-            <strong>错题特训</strong>
-            <small id="reviewSub">先闯一关，错题会自动收集</small>
+            <strong>重点特训</strong>
+            <small id="reviewSub">错题和慢题会自动收集</small>
           </span>
           <span class="review-badge" id="reviewBadge" hidden>0</span>
           <span class="action-arrow" aria-hidden="true">
@@ -2281,7 +2297,7 @@
 
       <div class="home-hint">
         <span class="tip-icon" aria-hidden="true">💡</span>
-        <span id="homeTip">每道题只有 4 个选项，放心大胆地试吧！答错的口诀会自动收进错题本。</span>
+        <span id="homeTip">答错或用时较长的口诀会多出现；连续快速答对的口诀会减少出现。</span>
       </div>
     </section>
 
@@ -2295,7 +2311,7 @@
           </button>
           <div class="game-progress">
             <div class="progress-label">
-              <span id="gameMode">闯关练习</span>
+              <span id="gameMode">智能闯关</span>
               <span id="progressText">第 1 / 10 题</span>
             </div>
             <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
@@ -2305,7 +2321,7 @@
 
         <div class="combo" id="combo" aria-live="polite"><span aria-hidden="true">🔥</span><span id="comboText">连对 2 题</span></div>
 
-        <div class="question-card" id="questionCard">
+        <div class="question-card" id="questionCard" tabindex="-1" role="group" aria-label="乘法题目">
           <p class="question-kicker" id="questionKicker">选出正确的得数</p>
           <div class="equation" aria-label="乘法算式">
             <span class="num" id="eqA">3</span>
@@ -2349,7 +2365,7 @@
 
           <div class="result-actions">
             <button class="btn btn-primary" type="button" data-action="replay" id="replayBtn">再闯一次</button>
-            <button class="btn btn-ghost" type="button" data-action="review-now" id="resultReviewBtn">错题特训</button>
+            <button class="btn btn-ghost" type="button" data-action="review-now" id="resultReviewBtn">重点特训</button>
             <button class="btn btn-ghost" type="button" data-action="home">回到星球</button>
           </div>
         </div>
@@ -2376,10 +2392,11 @@
           </div>
           <div class="summary-copy">
             <h2 id="reportHeadline">小小数学家，出发吧！</h2>
-            <p id="reportSummary">还没有练习记录。先去闯一关，小九会帮你把易错口诀都记下来。</p>
+            <p id="reportSummary">还没有练习记录。先去闯一关，小九会帮你记录错题和慢题。</p>
             <div class="summary-stats">
               <div><b id="reportAttempts">0</b><span>累计答题</span></div>
               <div><b id="reportFacts">0</b><span>练过口诀</span></div>
+              <div><b id="reportAvgTime">—</b><span>平均每题</span></div>
               <div><b id="reportStars">0</b><span>收集星星</span></div>
             </div>
           </div>
@@ -2389,7 +2406,7 @@
           <div class="panel-head">
             <div>
               <p class="eyebrow">重点复习</p>
-              <h2>易错口诀榜</h2>
+              <h2>重点巩固榜</h2>
             </div>
             <span class="count-pill" id="mistakeCount">0 个</span>
           </div>
@@ -2398,9 +2415,10 @@
       </div>
 
       <div class="report-actions">
-        <button class="btn btn-primary" type="button" data-action="review" id="reportReviewBtn">开始错题特训</button>
+        <button class="btn btn-primary" type="button" data-action="review" id="reportReviewBtn">开始重点特训</button>
         <button class="text-btn danger" type="button" data-action="reset">清空学习记录</button>
       </div>
+      <p class="adaptive-note">智能出题：每轮优先安排最多 2 道易错或慢题；连续快速答对 3 次的口诀会减少出现。</p>
 
       <div class="panel recent-panel">
         <div class="panel-head">
@@ -2509,6 +2527,13 @@
     }
     return arr;
   })();
+  /* ===== 可调参数 ===== */
+  // 每题选项数量：默认 6。可改成 4（简单）、8（更难），建议 4~8。
+  var OPTIONS_PER_QUESTION = 6;
+  // 连续快速答对多少次，视为已经熟练并降低出现概率。
+  var FAST_STREAK_GOAL = 3;
+  // 单题计时上限，避免长时间离开页面把平均时间拉得过高。
+  var SPEED_CAP_MS = 30000;
   var reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
 
   var state;
@@ -2617,9 +2642,113 @@
     return (date.getMonth() + 1) + "月" + date.getDate() + "日";
   }
 
+  function formatSeconds(ms, short) {
+    var seconds = Math.max(0, ms || 0) / 1000;
+    if (short) {
+      return (seconds < 10 ? seconds.toFixed(1) : String(Math.round(seconds))) + "s";
+    }
+    return (seconds < 10 ? seconds.toFixed(1) : String(Math.round(seconds))) + " 秒";
+  }
+
+  function targetMsFor(a, b) {
+    var product = a * b;
+    var maxFactor = Math.max(a, b);
+    if (maxFactor <= 5) return 3000;
+    if (product <= 30) return 3600;
+    if (product <= 60) return 4300;
+    return 5000;
+  }
+
+  function recordAverageMs(rec) {
+    if (!rec) return 0;
+    if (rec.avgMs) return rec.avgMs;
+    if (rec.attempts) return Math.round((rec.totalMs || 0) / rec.attempts);
+    return 0;
+  }
+
+  function isMasteredRecord(rec, a, b) {
+    if (!rec || rec.attempts < FAST_STREAK_GOAL) return false;
+    var average = recordAverageMs(rec);
+    return (rec.fastStreak || 0) >= FAST_STREAK_GOAL && average <= targetMsFor(a, b) * 1.15;
+  }
+
+  function factPriority(a, b, rec) {
+    if (!rec || !rec.attempts) return 1.8;
+    var target = targetMsFor(a, b);
+    var average = recordAverageMs(rec) || target;
+    var ratio = average / target;
+    var now = Date.now();
+    var score = 1;
+
+    score += Math.min(rec.wrong || 0, 8) * 0.75;
+    if (rec.lastWrongAt) {
+      var daysSinceWrong = Math.max(0, (now - rec.lastWrongAt) / 86400000);
+      score += Math.max(0, 1 - daysSinceWrong / 10) * 1.6;
+    }
+    if ((rec.lastMs || 0) > target * 1.4) score += 0.55;
+    score *= Math.max(0.55, Math.min(2.8, 0.55 + ratio * 0.95));
+    if (ratio > 1.35) score += Math.min(1, (ratio - 1.35) * 0.9);
+
+    if (isMasteredRecord(rec, a, b)) {
+      score *= 0.12;
+    } else if ((rec.fastStreak || 0) >= FAST_STREAK_GOAL) {
+      score *= 0.48;
+    } else if ((rec.correctStreak || 0) >= FAST_STREAK_GOAL) {
+      score *= 0.75;
+    }
+
+    if (rec.lastSeenAt && now - rec.lastSeenAt < 45 * 60 * 1000) score *= 0.9;
+    return Math.max(0.12, Math.min(6, score));
+  }
+
+  function getFocusFacts() {
+    var result = [];
+    Object.keys(state.facts).forEach(function (key) {
+      var rec = state.facts[key];
+      if (!rec || !rec.attempts) return;
+      var fact = parseFactKey(key);
+      var target = targetMsFor(fact.a, fact.b);
+      var average = recordAverageMs(rec);
+      var mastered = isMasteredRecord(rec, fact.a, fact.b);
+      var slow = average > target * 1.3 || (rec.lastMs || 0) > target * 1.5;
+      if (mastered || (!rec.wrong && !slow)) return;
+      result.push({
+        key: key,
+        a: fact.a,
+        b: fact.b,
+        product: fact.a * fact.b,
+        mnemonic: mnemonic(fact.a, fact.b),
+        attempts: rec.attempts,
+        wrong: rec.wrong || 0,
+        correctStreak: rec.correctStreak || 0,
+        fastStreak: rec.fastStreak || 0,
+        avgMs: average,
+        targetMs: target,
+        slow: slow,
+        accuracy: rec.attempts ? Math.round(((rec.attempts - (rec.wrong || 0)) / rec.attempts) * 100) : 0,
+        lastWrongAt: rec.lastWrongAt || 0,
+        lastSeenAt: rec.lastSeenAt || 0,
+        score: factPriority(fact.a, fact.b, rec)
+      });
+    });
+    result.sort(function (x, y) {
+      return y.score - x.score || y.wrong - x.wrong || y.avgMs - x.avgMs || y.lastWrongAt - x.lastWrongAt;
+    });
+    return result;
+  }
+
+  function focusReason(item) {
+    if (item.wrong > 0 && item.slow && item.avgMs) {
+      return "错了 " + item.wrong + " 次，平均 " + formatSeconds(item.avgMs);
+    }
+    if (item.wrong > 0) return "错了 " + item.wrong + " 次";
+    if (item.avgMs) return "平均 " + formatSeconds(item.avgMs) + "，还可以更快";
+    return "还需要多练几次";
+  }
+
   function createDefaultState() {
     return {
-      version: 1,
+      version: 2,
       stars: 0,
       facts: {},
       history: [],
@@ -2664,13 +2793,19 @@
         var wrong = safeInt(rec.wrong, 0, 0, attempts);
         if (!attempts && !wrong) return;
         attempts = Math.max(attempts, wrong);
+        var totalMs = safeInt(rec.totalMs, 0, 0, 99999999);
+        var avgMs = safeInt(rec.avgMs, 0, 0, 60000);
+        if (!avgMs && attempts) avgMs = Math.round(totalMs / attempts);
         base.facts[a + "x" + b] = {
           attempts: attempts,
           wrong: wrong,
           correctStreak: safeInt(rec.correctStreak, 0, 0, 999),
+          fastStreak: safeInt(rec.fastStreak, 0, 0, 999),
           lastWrongAt: safeInt(rec.lastWrongAt, 0, 0),
           lastSeenAt: safeInt(rec.lastSeenAt, 0, 0),
-          totalMs: safeInt(rec.totalMs, 0, 0)
+          totalMs: totalMs,
+          avgMs: avgMs,
+          lastMs: safeInt(rec.lastMs, 0, 0, 60000)
         };
       });
     }
@@ -2688,6 +2823,7 @@
           total: total,
           correct: correct,
           stars: safeInt(item.stars, 0, 0, 999),
+          avgMs: safeInt(item.avgMs, 0, 0, 60000),
           accuracy: Math.round((correct / total) * 100),
           wrongKeys: Array.isArray(item.wrongKeys) ? item.wrongKeys.slice(0, 12) : []
         });
@@ -2722,12 +2858,17 @@
     var attempts = 0;
     var wrong = 0;
     var practiced = 0;
+    var mastered = 0;
+    var totalMs = 0;
     Object.keys(state.facts).forEach(function (key) {
       var rec = state.facts[key];
       if (!rec || !rec.attempts) return;
       attempts += rec.attempts;
-      wrong += rec.wrong;
+      wrong += rec.wrong || 0;
       practiced += 1;
+      totalMs += rec.totalMs || 0;
+      var fact = parseFactKey(key);
+      if (isMasteredRecord(rec, fact.a, fact.b)) mastered += 1;
     });
     var correct = Math.max(0, attempts - wrong);
     return {
@@ -2735,65 +2876,52 @@
       wrong: wrong,
       correct: correct,
       practiced: practiced,
+      mastered: mastered,
+      totalMs: totalMs,
+      avgMs: attempts ? Math.round(totalMs / attempts) : 0,
       accuracy: attempts ? Math.round((correct / attempts) * 100) : 0
     };
-  }
-
-  function weakScore(rec) {
-    var now = Date.now();
-    var rate = rec.attempts ? rec.wrong / rec.attempts : 1;
-    var days = rec.lastWrongAt ? (now - rec.lastWrongAt) / 86400000 : 999;
-    var recency = days < 0 ? 0 : Math.max(0, 1 - days / 14);
-    var relief = Math.min(rec.correctStreak || 0, 3) * 0.5;
-    return rec.wrong * 2 + rate * 4 + recency * 2 - relief;
-  }
-
-  function getMistakes() {
-    var result = [];
-    Object.keys(state.facts).forEach(function (key) {
-      var rec = state.facts[key];
-      if (!rec || rec.wrong <= 0) return;
-      var fact = parseFactKey(key);
-      result.push({
-        key: key,
-        a: fact.a,
-        b: fact.b,
-        product: fact.a * fact.b,
-        mnemonic: mnemonic(fact.a, fact.b),
-        attempts: rec.attempts,
-        wrong: rec.wrong,
-        correctStreak: rec.correctStreak || 0,
-        lastWrongAt: rec.lastWrongAt || 0,
-        accuracy: rec.attempts ? Math.round(((rec.attempts - rec.wrong) / rec.attempts) * 100) : 0,
-        score: weakScore(rec)
-      });
-    });
-    result.sort(function (x, y) {
-      return y.score - x.score || y.wrong - x.wrong || y.lastWrongAt - x.lastWrongAt;
-    });
-    return result;
   }
 
   function recordAttempt(key, isCorrect, elapsedMs) {
     var rec = state.facts[key];
     if (!rec) {
-      rec = { attempts: 0, wrong: 0, correctStreak: 0, lastWrongAt: 0, lastSeenAt: 0, totalMs: 0 };
+      rec = {
+        attempts: 0,
+        wrong: 0,
+        correctStreak: 0,
+        fastStreak: 0,
+        lastWrongAt: 0,
+        lastSeenAt: 0,
+        totalMs: 0,
+        avgMs: 0,
+        lastMs: 0
+      };
       state.facts[key] = rec;
     }
+    var measured = Math.max(200, Math.min(Math.round(elapsedMs || 0), SPEED_CAP_MS));
+    var fact = parseFactKey(key);
+    var target = targetMsFor(fact.a, fact.b);
+    var previousAvg = recordAverageMs(rec);
     rec.attempts += 1;
     rec.lastSeenAt = Date.now();
-    rec.totalMs = safeInt(rec.totalMs, 0, 0) + Math.max(0, Math.min(elapsedMs || 0, 60000));
+    rec.totalMs = safeInt(rec.totalMs, 0, 0) + measured;
+    rec.lastMs = measured;
+    rec.avgMs = previousAvg ? Math.round(previousAvg * 0.65 + measured * 0.35) : measured;
     if (isCorrect) {
       rec.correctStreak = (rec.correctStreak || 0) + 1;
+      rec.fastStreak = measured <= target ? (rec.fastStreak || 0) + 1 : 0;
     } else {
-      rec.wrong += 1;
+      rec.wrong = (rec.wrong || 0) + 1;
       rec.correctStreak = 0;
+      rec.fastStreak = 0;
       rec.lastWrongAt = Date.now();
     }
   }
 
   function makeOptions(a, b) {
     var answer = a * b;
+    var optionCount = Math.max(2, Math.min(10, Math.round(OPTIONS_PER_QUESTION || 6)));
     var values = [answer];
     var near = [];
 
@@ -2812,15 +2940,15 @@
     addNear(answer - b);
 
     shuffle(near).forEach(function (value) {
-      if (values.length < 4 && values.indexOf(value) === -1) values.push(value);
+      if (values.length < optionCount && values.indexOf(value) === -1) values.push(value);
     });
 
     var randomProducts = shuffle(ALL_PRODUCTS);
-    for (var i = 0; i < randomProducts.length && values.length < 4; i += 1) {
+    for (var i = 0; i < randomProducts.length && values.length < optionCount; i += 1) {
       var product = randomProducts[i];
       if (product !== answer && values.indexOf(product) === -1) values.push(product);
     }
-    while (values.length < 4) {
+    while (values.length < optionCount) {
       var filler = 1 + Math.floor(Math.random() * 81);
       if (values.indexOf(filler) === -1) values.push(filler);
     }
@@ -2844,18 +2972,74 @@
     };
   }
 
+  function takeWeighted(pool) {
+    var total = 0;
+    var i;
+    for (i = 0; i < pool.length; i += 1) total += pool[i].weight;
+    if (total <= 0) return pool.pop();
+    var ticket = Math.random() * total;
+    var chosenIndex = pool.length - 1;
+    for (i = 0; i < pool.length; i += 1) {
+      ticket -= pool[i].weight;
+      if (ticket <= 0) {
+        chosenIndex = i;
+        break;
+      }
+    }
+    return pool.splice(chosenIndex, 1)[0];
+  }
+
+  function weightedSampleFacts(range, count, excluded) {
+    var skip = excluded || {};
+    var pool = rangeFacts(range).filter(function (pair) {
+      return !skip[factKey(pair[0], pair[1])];
+    }).map(function (pair) {
+      var rec = state.facts[factKey(pair[0], pair[1])];
+      return {
+        key: factKey(pair[0], pair[1]),
+        a: pair[0],
+        b: pair[1],
+        weight: factPriority(pair[0], pair[1], rec)
+      };
+    });
+    var picked = [];
+    while (picked.length < count && pool.length) {
+      picked.push(takeWeighted(pool));
+    }
+    return picked;
+  }
+
   function buildChallengeQueue(range) {
-    var facts = shuffle(rangeFacts(range));
-    return facts.slice(0, 10).map(function (pair) {
-      return makeQuestion(pair[0], pair[1]);
+    var rangeKeys = {};
+    rangeFacts(range).forEach(function (pair) {
+      rangeKeys[factKey(pair[0], pair[1])] = true;
+    });
+    var focusPool = getFocusFacts().filter(function (item) {
+      return rangeKeys[item.key];
+    }).slice(0, 12).map(function (item) {
+      return { key: item.key, a: item.a, b: item.b, weight: item.score };
+    });
+
+    var selected = [];
+    var excluded = {};
+    // 每轮至少安排 2 道当前最需要巩固的口诀（若存在且在当前范围内）。
+    var guaranteed = Math.min(2, focusPool.length);
+    for (var i = 0; i < guaranteed; i += 1) {
+      var picked = takeWeighted(focusPool);
+      selected.push({ a: picked.a, b: picked.b });
+      excluded[picked.key] = true;
+    }
+    selected = selected.concat(weightedSampleFacts(range, 10 - selected.length, excluded));
+    return shuffle(selected).map(function (fact) {
+      return makeQuestion(fact.a, fact.b);
     });
   }
 
   function buildReviewQueue() {
-    var mistakes = getMistakes();
-    if (!mistakes.length) return [];
-    var top = mistakes.slice(0, 10);
-    var target = Math.min(10, Math.max(6, mistakes.length * 2));
+    var focus = getFocusFacts();
+    if (!focus.length) return [];
+    var top = focus.slice(0, 10);
+    var target = Math.min(10, Math.max(6, focus.length * 2));
     var selected = [];
     var seen = {};
 
@@ -2871,7 +3055,7 @@
       addFact(item.a, item.b);
     });
 
-    // 错题较少时，补几条同一行或同一列附近的“相近口诀”，避免一局里反复出现同一道题。
+    // 重点口诀较少时，补几条同一行或同一列附近的“相近口诀”，避免一局里反复出现同一道题。
     var neighborMap = {};
     top.forEach(function (item) {
       [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]].forEach(function (offset) {
@@ -3036,7 +3220,7 @@
     if (name !== "game") clearAdvanceTimer();
     if (name !== "results") clearConfetti();
     try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
-    if (opts.focus !== false) {
+    if (opts.focus !== false && name !== "game") {
       window.setTimeout(function () {
         if (currentScreen !== name) return;
         var heading = $("#screen-" + name + " h1");
@@ -3084,28 +3268,28 @@
 
   function renderHomeMeta() {
     syncCounters();
-    var mistakes = getMistakes();
+    var focus = getFocusFacts();
     var badge = byId("reviewBadge");
     var sub = byId("reviewSub");
     var tip = byId("homeTip");
 
     if (badge) {
-      badge.hidden = mistakes.length === 0;
-      badge.textContent = mistakes.length > 99 ? "99+" : String(mistakes.length);
+      badge.hidden = focus.length === 0;
+      badge.textContent = focus.length > 99 ? "99+" : String(focus.length);
     }
     if (sub) {
-      sub.textContent = mistakes.length
-        ? "已收集 " + mistakes.length + " 句易错口诀"
-        : "先闯一关，错题会自动收集";
+      sub.textContent = focus.length
+        ? "已记录 " + focus.length + " 句待巩固口诀"
+        : "错题和慢题会自动收集";
     }
     if (tip) {
-      if (mistakes.length) {
-        var names = mistakes.slice(0, 2).map(function (item) { return item.mnemonic; }).join("、");
-        tip.textContent = "易错提醒：" + names + "。去「错题特训」重点巩固一下吧！";
+      if (focus.length) {
+        var names = focus.slice(0, 2).map(function (item) { return item.mnemonic; }).join("、");
+        tip.textContent = "重点：" + names + "。去「重点特训」多练几遍吧！";
       } else if (computeStats().attempts > 0) {
-        tip.textContent = "现在没有错题，太厉害了！换个范围继续挑战吧。";
+        tip.textContent = "没有慢题和错题，太棒了！连续快速答对的口诀会自动减少出现。";
       } else {
-        tip.textContent = "每道题只有 4 个选项，放心大胆地试吧！答错的口诀会自动收进错题本。";
+        tip.textContent = "答错或用时较长的口诀会多出现；连续快速答对的口诀会少出现。";
       }
     }
   }
@@ -3160,6 +3344,7 @@
       streak: 0,
       bestStreak: 0,
       stars: 0,
+      totalAnswerMs: 0,
       answered: false,
       complete: false,
       startedAt: Date.now()
@@ -3170,7 +3355,7 @@
   }
 
   function startReview() {
-    if (!getMistakes().length) {
+    if (!getFocusFacts().length) {
       openNoMistakes();
       return;
     }
@@ -3181,9 +3366,11 @@
     if (!session) return;
     var question = session.queue[session.index];
     if (!question) return;
+    var active = document.activeElement;
+    if (active && active !== document.body && typeof active.blur === "function") active.blur();
     session.answered = false;
     question.startedAt = (window.performance && performance.now) ? performance.now() : Date.now();
-    byId("gameMode").textContent = session.mode === "review" ? "错题特训" : "闯关练习";
+    byId("gameMode").textContent = session.mode === "review" ? "重点特训" : "智能闯关";
     byId("progressText").textContent = "第 " + (session.index + 1) + " / " + session.queue.length + " 题";
     byId("progressFill").style.width = (((session.index + 1) / session.queue.length) * 100).toFixed(2) + "%";
     byId("eqA").textContent = question.a;
@@ -3211,6 +3398,12 @@
     card.classList.remove("swap");
     void card.offsetWidth;
     card.classList.add("swap");
+    card.setAttribute("aria-label", "第 " + (session.index + 1) + " 题：" + question.a + " 乘 " + question.b + " 等于多少？");
+    try {
+      card.focus({ preventScroll: true });
+    } catch (err) {
+      card.focus();
+    }
     updateComboDisplay();
     syncCounters();
   }
@@ -3224,8 +3417,11 @@
     var correct = chosen === question.answer;
     var now = (window.performance && performance.now) ? performance.now() : Date.now();
     var elapsed = Math.max(0, now - question.startedAt);
+    var measured = Math.max(200, Math.min(Math.round(elapsed), SPEED_CAP_MS));
     session.answered = true;
-    recordAttempt(question.key, correct, elapsed);
+    session.totalAnswerMs += measured;
+    question.elapsedMs = measured;
+    recordAttempt(question.key, correct, measured);
 
     $all(".option", byId("options")).forEach(function (option) {
       option.disabled = true;
@@ -3262,11 +3458,14 @@
     var label = last ? "看成绩" : "下一题";
     var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
     var strongText = correct ? praise : "记住：" + mnemonic(question.a, question.b);
+    var timeText = question.elapsedMs ? "用时 " + formatSeconds(question.elapsedMs) : "";
     var detail;
     if (correct) {
-      detail = question.a + " × " + question.b + " = " + question.answer + " · 星星 +1";
+      detail = question.a + " × " + question.b + " = " + question.answer +
+        (timeText ? " · " + timeText : "") + " · 星星 +1";
     } else {
-      detail = question.a + " × " + question.b + " = " + question.answer + "，再读一遍口诀吧";
+      detail = question.a + " × " + question.b + " = " + question.answer +
+        (timeText ? "，" + timeText : "") + "，再读一遍口诀吧";
     }
     feedback.className = "feedback show " + (correct ? "good" : "bad");
     feedback.innerHTML =
@@ -3324,6 +3523,7 @@
     var perfect = session.correct === total;
     var bonus = perfect ? 3 : 0;
     var accuracy = total ? Math.round((session.correct / total) * 100) : 0;
+    session.avgMs = total ? Math.round(session.totalAnswerMs / total) : 0;
     if (bonus) {
       state.stars += bonus;
       session.stars += bonus;
@@ -3335,6 +3535,7 @@
       total: total,
       correct: session.correct,
       stars: session.stars,
+      avgMs: session.avgMs,
       accuracy: accuracy,
       wrongKeys: session.wrong.map(function (item) { return item.key; })
     });
@@ -3356,7 +3557,7 @@
     var title = "继续加油！";
     var medal = "🌱";
     if (perfect && session.mode === "review") {
-      title = "易错口诀全拿下！";
+      title = "重点口诀全拿下！";
       medal = "🏆";
     } else if (perfect) {
       title = "完美着陆！";
@@ -3377,12 +3578,13 @@
     byId("resultStreak").textContent = String(session.bestStreak);
     byId("perfectBonus").hidden = !perfect;
     byId("resultTime").textContent = "本局用时 " + formatDuration(session.durationMs || 0) +
-      " · " + (session.mode === "review" ? "错题特训" : "闯关练习 " + RANGE_LABEL[session.range]);
+      (session.avgMs ? " · 平均每题 " + formatSeconds(session.avgMs) : "") +
+      " · " + (session.mode === "review" ? "重点特训" : "智能闯关 " + RANGE_LABEL[session.range]);
     byId("resultCard").classList.toggle("perfect", perfect);
     byId("replayBtn").textContent = session.mode === "review" ? "再练一次" : "再闯一次";
 
     var reviewButton = byId("resultReviewBtn");
-    if (reviewButton) reviewButton.hidden = getMistakes().length === 0;
+    if (reviewButton) reviewButton.hidden = getFocusFacts().length === 0;
 
     byId("resultWrongHeading").textContent = session.wrong.length ? "本局错题" : "本局表现";
     byId("resultWrongHint").hidden = session.wrong.length === 0;
@@ -3435,7 +3637,7 @@
   /* ---------- 学习足迹 ---------- */
   function renderReport() {
     var stats = computeStats();
-    var mistakes = getMistakes();
+    var focus = getFocusFacts();
     var ring = byId("accuracyRing");
     var ringColor = stats.accuracy >= 90 ? "#62e6a7" : stats.accuracy >= 70 ? "#59e1ff" : stats.accuracy >= 50 ? "#ffd45e" : "#ff779e";
     if (ring) {
@@ -3445,26 +3647,31 @@
     byId("reportAccuracy").textContent = stats.accuracy + "%";
     byId("reportAttempts").textContent = stats.attempts;
     byId("reportFacts").textContent = stats.practiced;
+    byId("reportAvgTime").textContent = stats.avgMs ? formatSeconds(stats.avgMs) : "—";
     byId("reportStars").textContent = state.stars;
-    byId("mistakeCount").textContent = mistakes.length + " 个";
+    byId("mistakeCount").textContent = focus.length + " 个";
     var reportReviewButton = byId("reportReviewBtn");
-    if (reportReviewButton) reportReviewButton.hidden = mistakes.length === 0;
+    if (reportReviewButton) reportReviewButton.hidden = focus.length === 0;
 
     var headline;
     var summary;
     if (!stats.attempts) {
       headline = "小小数学家，出发吧！";
-      summary = "还没有练习记录。先去闯一关，小九会帮你把易错口诀都记下来。";
+      summary = "还没有练习记录。先去闯一关，小九会记录每道题的用时、错题和慢题。";
     } else {
-      if (stats.accuracy >= 90) headline = "口诀已经很熟练啦！";
-      else if (stats.accuracy >= 75) headline = "越来越稳了！";
-      else if (stats.accuracy >= 50) headline = "正在进步中！";
+      if (!focus.length) headline = "又快又准，太棒了！";
+      else if (stats.accuracy >= 85) headline = "正确率很棒，继续提速！";
+      else if (stats.accuracy >= 65) headline = "越来越稳了！";
       else headline = "一句一句慢慢来。";
-      summary = "一共答了 " + stats.attempts + " 道题，答对 " + stats.correct + " 道。";
-      if (mistakes.length) {
-        summary += "目前最需要巩固的是「" + mistakes[0].mnemonic + "」，已经错过 " + mistakes[0].wrong + " 次。";
+      summary = "一共答了 " + stats.attempts + " 道题，答对 " + stats.correct + " 道" +
+        (stats.avgMs ? "，平均每题 " + formatSeconds(stats.avgMs) : "") + "。";
+      if (focus.length) {
+        summary += "目前最需要巩固的是「" + focus[0].mnemonic + "」，" + focusReason(focus[0]) + "。";
       } else {
-        summary += "练过的口诀全都答对了，保持这个手感！";
+        summary += "目前没有慢题或错题，继续保持！";
+      }
+      if (stats.mastered) {
+        summary += " 已有 " + stats.mastered + " 句达到熟练，出题时会自动减少。";
       }
     }
     byId("reportHeadline").textContent = headline;
@@ -3472,26 +3679,30 @@
 
     var list = byId("mistakeList");
     list.innerHTML = "";
-    if (!mistakes.length) {
+    if (!focus.length) {
       var empty = document.createElement("div");
       empty.className = "empty-state";
       empty.innerHTML =
         '<div class="empty-icon" aria-hidden="true">' + (stats.attempts ? "🌟" : "🌱") + "</div>" +
-        "<strong>" + (stats.attempts ? "还没有易错口诀" : "错题本还是空的") + "</strong>" +
-        "<p>" + (stats.attempts ? "太棒了，目前没有答错的口诀。继续挑战，保持手感吧！" : "先去闯一关吧，答错的口诀会自动排进这里，方便重点练习。") + "</p>" +
+        "<strong>" + (stats.attempts ? "暂时没有需要强化的口诀" : "重点练习还是空的") + "</strong>" +
+        "<p>" + (stats.attempts ? "连续快速答对的口诀会减少出现；答错或用时较长的口诀会自动排到这里。" : "先去闯一关吧，答错或用时较长的口诀会自动排进这里，方便重点练习。") + "</p>" +
         '<button class="btn btn-primary" type="button" data-action="start">去闯一关</button>';
       list.appendChild(empty);
     } else {
-      mistakes.forEach(function (item, index) {
+      focus.forEach(function (item, index) {
         var row = document.createElement("button");
         row.type = "button";
         row.className = "mistake-row";
         row.dataset.speak = item.mnemonic;
-        row.setAttribute("aria-label", item.a + "乘" + item.b + "等于" + item.product + "，口诀" + item.mnemonic + "，错过" + item.wrong + "次，点击朗读");
+        var statusText = item.wrong ? "错过 " + item.wrong + " 次" : "偏慢";
+        var timeAria = item.avgMs ? "平均用时" + formatSeconds(item.avgMs) : "暂无计时";
+        var timeText = item.avgMs ? "均 " + formatSeconds(item.avgMs, true) : "未计时";
+        row.setAttribute("aria-label", item.a + "乘" + item.b + "等于" + item.product + "，口诀" + item.mnemonic + "，" + statusText + "，" + timeAria + "，点击朗读");
         row.innerHTML =
           '<span class="mistake-rank">' + (index + 1) + "</span>" +
           '<span class="mistake-fact"><strong>' + item.a + " × " + item.b + " = " + item.product + "</strong><small>" + item.mnemonic + "</small></span>" +
-          '<span class="mistake-meta"><b>错 ' + item.wrong + " 次</b><span>正确率 " + item.accuracy + "%</span>" +
+          '<span class="mistake-meta"><b' + (item.wrong ? "" : ' class="slow"') + ">" +
+          (item.wrong ? "错 " + item.wrong + " 次" : "偏慢") + "</b><span>" + timeText + "</span>" +
           '<span class="mistake-speak" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg></span></span>';
         list.appendChild(row);
       });
@@ -3505,11 +3716,12 @@
       state.history.forEach(function (record) {
         var row = document.createElement("div");
         row.className = "recent-row";
-        var modeText = record.mode === "review" ? "错题特训" : "闯关 · " + RANGE_LABEL[validRange(record.range)];
+        var modeText = record.mode === "review" ? "重点特训" : "智能闯关 · " + RANGE_LABEL[validRange(record.range)];
+        var avgHtml = record.avgMs ? '<span class="recent-avg"> · 均 ' + formatSeconds(record.avgMs, true) + "</span>" : "";
         row.innerHTML =
           '<span class="recent-mode">' + modeText + "</span>" +
           '<span class="recent-date">' + formatDate(record.ts) + "</span>" +
-          '<span class="recent-score"><b>' + record.correct + "</b> / " + record.total + "</span>" +
+          '<span class="recent-score"><b>' + record.correct + "</b> / " + record.total + avgHtml + "</span>" +
           '<span class="recent-stars">★ ' + record.stars + "</span>";
         recent.appendChild(row);
       });
@@ -3641,8 +3853,8 @@
   function openNoMistakes() {
     openModal({
       icon: "🌱",
-      title: "还没有错题",
-      message: "先去闯关吧！答错的口诀会自动收进错题本，之后就能针对它们特训了。",
+      title: "还没有需要强化的口诀",
+      message: "先去闯关吧！答错或用时较长的口诀会自动进入重点练习。",
       confirmText: "去闯关",
       cancelText: "先逛逛",
       focus: "confirm",
@@ -3654,7 +3866,7 @@
     openModal({
       icon: "⚠️",
       title: "清空学习记录？",
-      message: "会清空所有答题统计和易错口诀，已经收集的星星会保留。\n这个操作不能撤销。",
+      message: "会清空所有答题时间、错题和重点练习记录，已经收集的星星会保留。\n这个操作不能撤销。",
       confirmText: "确认清空",
       cancelText: "保留记录",
       danger: true,
