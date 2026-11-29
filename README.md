@@ -76,7 +76,7 @@ var OPTIONS_PER_QUESTION = 6;
 替换 `index.html` 后，把 `sw.js` 第一行的缓存版本改一下，例如：
 
 ```js
-var CACHE_NAME = "multiply-planet-v3";
+var CACHE_NAME = "multiply-planet-v4";
 ```
 
 重新上传这两个文件。iPad 上首次打开可能仍是旧版，再打开一次就会更新；必要时删除主屏幕图标后重新添加。
