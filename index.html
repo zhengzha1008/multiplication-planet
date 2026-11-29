@@ -989,16 +989,18 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
     transition: transform 0.17s ease, background 0.17s ease, border-color 0.17s ease, opacity 0.2s ease;
   }
 
-  .option:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 212, 94, 0.5);
-    background: rgba(255, 212, 94, 0.085);
+  /* 触摸屏不要使用 :hover，避免 iOS/iPadOS 把上一次点击的位置“粘”在新题上。 */
+  .option:active {
+    transform: scale(0.985);
+    background: rgba(255, 255, 255, 0.075);
   }
-
-  .option:active { transform: translateY(0) scale(0.985); }
 
   .option.correct {
     border-color: var(--green);
@@ -2548,6 +2550,7 @@
   var currentCell = null;
   var audioCtx = null;
   var storageOK = true;
+  var keyboardInteraction = false;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -3362,6 +3365,22 @@
     startGame("review");
   }
 
+  function ensureQuestionFocus() {
+    if (!session || session.answered || currentScreen !== "game" || keyboardInteraction) return;
+    var card = byId("questionCard");
+    if (!card) return;
+    var active = document.activeElement;
+    if (!active || active === card || active === document.body) return;
+    if (active.classList && active.classList.contains("option")) {
+      active.blur();
+      try {
+        card.focus({ preventScroll: true });
+      } catch (err) {
+        card.focus();
+      }
+    }
+  }
+
   function renderQuestion() {
     if (!session) return;
     var question = session.queue[session.index];
@@ -3404,6 +3423,9 @@
     } catch (err) {
       card.focus();
     }
+    // iOS/iPadOS 有时会在 DOM 替换后把焦点落到同位置的选项上，再纠正一次。
+    window.setTimeout(ensureQuestionFocus, 0);
+    window.setTimeout(ensureQuestionFocus, 90);
     updateComboDisplay();
     syncCounters();
   }
@@ -4083,6 +4105,9 @@
 
     document.addEventListener("click", onDocumentClick);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", function () { keyboardInteraction = true; }, true);
+    document.addEventListener("pointerdown", function () { keyboardInteraction = false; }, true);
+    document.addEventListener("touchstart", function () { keyboardInteraction = false; }, { capture: true, passive: true });
     byId("soundBtn").addEventListener("click", toggleSound);
     byId("modalConfirm").addEventListener("click", closeModalAndConfirm);
     byId("modalCancel").addEventListener("click", closeModal);
